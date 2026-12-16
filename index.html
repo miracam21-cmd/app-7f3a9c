@@ -128,8 +128,18 @@ let list=[]; // {id,start,end}
 let db=null, col=null;
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const seed=[
+{id:'s1',start:new Date(2026,11,16,20,3).getTime(),end:new Date(2026,11,16,20,3).getTime(),nd:true},
+{id:'s2',start:new Date(2026,11,16,20,17).getTime(),end:new Date(2026,11,16,20,17).getTime(),nd:true},
+{id:'s3',start:new Date(2026,11,16,20,34).getTime(),end:new Date(2026,11,16,20,34,30).getTime()},
+{id:'s4',start:new Date(2026,11,16,20,51).getTime(),end:new Date(2026,11,16,20,51,15).getTime()},
+{id:'s5',start:new Date(2026,11,16,21,11).getTime(),end:new Date(2026,11,16,21,11,40).getTime()},
+{id:'s6',start:new Date(2026,11,16,21,30).getTime(),end:new Date(2026,11,16,21,30,31).getTime()}
+];
 list=lsGet(KEY)||[];
-if(!lsGet('teddy-seeded')){if(!list.length)list=[{id:'s1',start:new Date(2026,11,16,20,3).getTime(),end:new Date(2026,11,16,20,3).getTime(),nd:true},{id:'s2',start:new Date(2026,11,16,20,17).getTime(),end:new Date(2026,11,16,20,17).getTime(),nd:true},{id:'s3',start:new Date(2026,11,16,20,34).getTime(),end:new Date(2026,11,16,20,34,30).getTime()},{id:'s4',start:new Date(2026,11,16,20,51).getTime(),end:new Date(2026,11,16,20,51,15).getTime()},{id:'s5',start:new Date(2026,11,16,21,11).getTime(),end:new Date(2026,11,16,21,11,40).getTime()}];lsSet(KEY,list);lsSet('teddy-seeded',1)}
+let seedVer=lsGet('teddy-seeded')||0;
+if(!seedVer){if(!list.length)list=seed.slice();lsSet(KEY,list);lsSet('teddy-seeded',2)}
+else if(seedVer<2){const ids=new Set(list.map(c=>c.id));seed.filter(s=>s.id==='s6').forEach(s=>{if(!ids.has(s.id))list.push(s)});lsSet(KEY,list);lsSet('teddy-seeded',2)}
 const st=lsGet(SKEY); if(st){$('sInt').value=st.i;$('sDur').value=st.d;$('sPer').value=st.p}
 ['sInt','sDur','sPer'].forEach(i=>$(i).addEventListener('input',()=>{lsSet(SKEY,{i:$('sInt').value,d:$('sDur').value,p:$('sPer').value});render()}));
 
