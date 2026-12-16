@@ -128,18 +128,25 @@ let list=[]; // {id,start,end}
 let db=null, col=null;
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const at=(h,m,s)=>new Date(2026,11,16,h,m,s).getTime();
 const seed=[
-{id:'s1',start:new Date(2026,11,16,20,3).getTime(),end:new Date(2026,11,16,20,3).getTime(),nd:true},
-{id:'s2',start:new Date(2026,11,16,20,17).getTime(),end:new Date(2026,11,16,20,17).getTime(),nd:true},
-{id:'s3',start:new Date(2026,11,16,20,34).getTime(),end:new Date(2026,11,16,20,34,30).getTime()},
-{id:'s4',start:new Date(2026,11,16,20,51).getTime(),end:new Date(2026,11,16,20,51,15).getTime()},
-{id:'s5',start:new Date(2026,11,16,21,11).getTime(),end:new Date(2026,11,16,21,11,40).getTime()},
-{id:'s6',start:new Date(2026,11,16,21,30).getTime(),end:new Date(2026,11,16,21,30,31).getTime()}
+{id:'s1',start:at(20,3,0),end:at(20,3,0),nd:true},
+{id:'s2',start:at(20,17,0),end:at(20,17,0),nd:true},
+{id:'s3',start:at(20,34,0),end:at(20,34,30)},
+{id:'s4',start:at(20,51,0),end:at(20,51,15)},
+{id:'s5',start:at(21,11,0),end:at(21,11,40)},
+{id:'s6',start:at(21,30,57),end:at(21,31,28)},
+{id:'s7',start:at(22,2,15),end:at(22,2,51)},
+{id:'s8',start:at(22,6,57),end:at(22,7,18)}
 ];
 list=lsGet(KEY)||[];
 let seedVer=lsGet('teddy-seeded')||0;
-if(!seedVer){if(!list.length)list=seed.slice();lsSet(KEY,list);lsSet('teddy-seeded',2)}
-else if(seedVer<2){const ids=new Set(list.map(c=>c.id));seed.filter(s=>s.id==='s6').forEach(s=>{if(!ids.has(s.id))list.push(s)});lsSet(KEY,list);lsSet('teddy-seeded',2)}
+if(!seedVer){if(!list.length)list=seed.slice();lsSet(KEY,list);lsSet('teddy-seeded',3)}
+else if(seedVer<3){
+  list=list.filter(c=>!(c.id==='s6'&&c.start===at(21,30,0)&&list.some(x=>x!==c&&Math.abs(x.start-c.start)<120000)));
+  seed.filter(s=>s.id==='s6'||s.id==='s7'||s.id==='s8').forEach(s=>{if(!list.some(c=>Math.abs(c.start-s.start)<120000))list.push(s)});
+  lsSet(KEY,list);lsSet('teddy-seeded',3)
+}
 const st=lsGet(SKEY); if(st){$('sInt').value=st.i;$('sDur').value=st.d;$('sPer').value=st.p}
 ['sInt','sDur','sPer'].forEach(i=>$(i).addEventListener('input',()=>{lsSet(SKEY,{i:$('sInt').value,d:$('sDur').value,p:$('sPer').value});render()}));
 

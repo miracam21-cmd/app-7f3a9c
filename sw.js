@@ -1,4 +1,4 @@
-const CACHE = 'tedi-contractions-v3';
+const CACHE = 'tedi-contractions-v4';
 const ASSETS = [
   './',
   './index.html',
