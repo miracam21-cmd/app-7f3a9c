@@ -1,0 +1,17 @@
+{
+  "name": "Контракциите на Теди",
+  "short_name": "Теди",
+  "id": "/app-7f3a9c/",
+  "start_url": "/app-7f3a9c/",
+  "scope": "/app-7f3a9c/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1220",
+  "theme_color": "#1a1220",
+  "lang": "bg",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

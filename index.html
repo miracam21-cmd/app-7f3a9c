@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Контракциите на Теди</title>
+<meta name="theme-color" content="#1a1220">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Теди">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a1220);--card:light-dark(#fff,#261b2e);--ink:light-dark(#22162a,#f4ecf2);--mute:light-dark(#6f6272,#b7a8b9);--line:light-dark(#ecdfe0,#3a2c44);--go:#1f8a70;--stop:#d9434f;--warn:#e0a100;--acc:light-dark(#8a2c5a,#f0a6c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 0;font-weight:800}h2{font-size:17px;margin:0 0 8px}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+header small{color:var(--mute)}
+#stage{display:grid;place-items:center;padding:18px 0 6px}
+#big{width:min(74vw,300px);aspect-ratio:1;border-radius:50%;border:0;color:#fff;background:var(--go);box-shadow:0 14px 40px -12px var(--go);display:grid;place-content:center;gap:2px;transition:background .2s,transform .1s;-webkit-tap-highlight-color:transparent;user-select:none}
+#big:active{transform:scale(.97)}
+#big.on{background:var(--stop);box-shadow:0 14px 40px -12px var(--stop);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 14px 60px -6px var(--stop)}}
+#bigLbl{font-size:40px;font-weight:800;letter-spacing:.02em}
+#bigSub{font-size:17px;opacity:.9;font-variant-numeric:tabular-nums}
+#since{margin-top:12px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+#since b{color:var(--ink);font-size:20px}
+</style>
+<header><h1>Контракциите на Теди</h1><small id="sync">пази се на този телефон</small></header>
+<section id="stage">
+  <button id="big" aria-live="polite"><span id="bigLbl">СТАРТ</span><span id="bigSub">натисни при начало</span></button>
+  <div id="since"></div>
+</section>
+
+<style>
+#status{border-left:8px solid var(--go)}
+#status.y{border-left-color:var(--warn)}#status.r{border-left-color:var(--stop);background:light-dark(#fde8ea,#3a1820)}
+#stMsg{font-weight:800;font-size:18px;line-height:1.3}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis div{background:light-dark(#f7eff1,#1f1626);border-radius:12px;padding:8px;text-align:center}
+.kpis b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute);line-height:1.2;display:block}
+</style>
+<section class="card" id="status">
+  <div id="stMsg">Натиснете СТАРТ при следващата контракция</div>
+  <div class="kpis">
+    <div><b id="kInt">–</b><span>ср. интервал, мин<br>(последния час)</span></div>
+    <div><b id="kDur">–</b><span>ср. продълж., сек<br>(последния час)</span></div>
+    <div><b id="kSpan">–</b><span>следите от,<br>мин</span></div>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:4px 6px}
+td{padding:9px 6px;border-top:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+.del{background:none;border:0;color:var(--mute);min-width:44px;min-height:40px;border-radius:10px}
+.del.sure{background:var(--stop);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+#empty{color:var(--mute)}
+</style>
+<section class="card">
+  <h2>Записани контракции</h2>
+  <table><thead><tr><th>час</th><th>сек</th><th>интервал</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <p id="empty">Още няма записи.</p>
+  <div class="row"><button class="btn" id="copy">Копирай за Excel</button><button class="btn" id="clear">Изчисти всичко</button></div>
+  <p id="msg" style="color:var(--mute);font-size:14px;margin:8px 0 0"></p>
+</section>
+
+<style>
+.set{display:grid;grid-template-columns:1fr 90px;gap:8px 10px;align-items:center}
+.set input{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 10px;text-align:center}
+details summary{font-weight:800;cursor:pointer;min-height:32px}
+details ul{padding-left:20px;margin:8px 0}
+.sos{font-weight:800;color:var(--stop)}
+</style>
+<section class="card">
+  <details>
+    <summary>Настройки на правилото</summary>
+    <div class="set" style="margin-top:10px">
+      <label for="sInt">Интервал – праг (мин)</label><input id="sInt" type="number" inputmode="decimal" value="5">
+      <label for="sDur">Продължителност – праг (сек)</label><input id="sDur" type="number" inputmode="numeric" value="60">
+      <label for="sPer">Постоянство (мин)</label><input id="sPer" type="number" inputmode="numeric" value="60">
+    </div>
+    <p style="color:var(--mute);font-size:14px">5-1-1 за първо раждане. При второ раждане често се тръгва при 5–7 мин. Указанията на вашия лекар са с предимство.</p>
+  </details>
+</section>
+<section class="card">
+  <details>
+    <summary class="sos">Тръгвайте веднага, ако…</summary>
+    <ul>
+      <li>изтече околоплодна течност – особено зеленикава или кафява;</li>
+      <li>има вагинално кървене;</li>
+      <li>бебето мърда по-малко от обикновено;</li>
+      <li>болката е силна и постоянна, без отпускане;</li>
+      <li>не можете да говорите или вървите по време на контракция;</li>
+      <li>има повръщане при контракции или силен натиск надолу;</li>
+      <li>контракциите са преди 37-ата седмица;</li>
+      <li>температура, силно главоболие, смущения в зрението.</li>
+    </ul>
+    <p class="sos">Спешен номер: 112</p>
+  </details>
+</section>
+<p style="color:var(--mute);font-size:13px;text-align:center">Статусът е ориентир, не медицинска оценка.</p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='teddy-contractions-v1', SKEY='teddy-settings-v1';
+let list=[]; // {id,start,end}
+let db=null, col=null;
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+list=lsGet(KEY)||[];
+if(!lsGet('teddy-seeded')){if(!list.length)list=[{id:'s1',start:new Date(2026,11,16,20,3).getTime(),end:new Date(2026,11,16,20,3).getTime(),nd:true},{id:'s2',start:new Date(2026,11,16,20,17).getTime(),end:new Date(2026,11,16,20,17).getTime(),nd:true},{id:'s3',start:new Date(2026,11,16,20,34).getTime(),end:new Date(2026,11,16,20,34,30).getTime()},{id:'s4',start:new Date(2026,11,16,20,51).getTime(),end:new Date(2026,11,16,20,51,15).getTime()},{id:'s5',start:new Date(2026,11,16,21,11).getTime(),end:new Date(2026,11,16,21,11,40).getTime()}];lsSet(KEY,list);lsSet('teddy-seeded',1)}
+const st=lsGet(SKEY); if(st){$('sInt').value=st.i;$('sDur').value=st.d;$('sPer').value=st.p}
+['sInt','sDur','sPer'].forEach(i=>$(i).addEventListener('input',()=>{lsSet(SKEY,{i:$('sInt').value,d:$('sDur').value,p:$('sPer').value});render()}));
+
+const sorted=()=>list.slice().sort((a,b)=>a.start-b.start);
+const active=()=>list.find(c=>!c.end);
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const r1=x=>Math.round(x*10)/10;
+
+function persist(c,del){
+  lsSet(KEY,list);
+  if(col){const d=db.doc('contractions/'+c.id);(del?d.delete():d.set(c.nd?{id:c.id,start:c.start,end:c.end,nd:true}:{id:c.id,start:c.start,end:c.end||null})).catch(()=>{c.p=1;lsSet(KEY,list)});}
+  else if(!del) c.p=1;
+}
+
+$('big').addEventListener('click',()=>{
+  const a=active(), now=Date.now();
+  if(a){a.end=now;persist(a)}
+  else{const c={id:String(now),start:now,end:null};list.push(c);persist(c);wake()}
+  if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+  render();
+});
+
+function stats(){
+  const done=sorted().filter(c=>c.end);
+  if(!done.length) return null;
+  const P=(+$('sPer').value||60)*60000;
+  const last=done[done.length-1].start, from=last-P;
+  const ints=[];for(let i=1;i<done.length;i++){if(done[i].start>=from)ints.push((done[i].start-done[i-1].start)/60000)}
+  const durs=done.filter(c=>c.start>=from&&!c.nd).map(c=>(c.end-c.start)/1000);
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  return {ai:avg(ints),ad:avg(durs),span:(last-done[0].start)/60000};
+}
+
+function render(){
+  const a=active(), now=Date.now();
+  $('big').classList.toggle('on',!!a);
+  $('bigLbl').textContent=a?'СТОП':'СТАРТ';
+  $('bigSub').textContent=a?mmss((now-a.start)/1000):'натисни при начало';
+  const s=sorted(), lastDone=s.filter(c=>c.end).pop();
+  const lastStart=s.length?s[s.length-1].start:null;
+  $('since').innerHTML='';
+  if(!a&&lastStart){$('since').append('От началото на последната: ');const b=document.createElement('b');b.textContent=mmss((now-lastStart)/1000);$('since').append(b)}
+  // status
+  const x=stats(), I=+$('sInt').value||5, D=+$('sDur').value||60, P=+$('sPer').value||60;
+  const box=$('status');box.className='card';
+  $('kInt').textContent=x&&x.ai!=null?r1(x.ai):'–';
+  $('kDur').textContent=x&&x.ad!=null?Math.round(x.ad):'–';
+  $('kSpan').textContent=x?Math.round(x.span):'–';
+  let m='Натиснете СТАРТ при следващата контракция';
+  if(x&&x.ai!=null){
+    if(x.span>=P&&x.ai<=I&&x.ad>=D){box.classList.add('r');m='Правилото е изпълнено – обадете се на лекаря и тръгвайте към болницата'}
+    else if(x.ai<=I+2){box.classList.add('y');m='Наближава активна фаза – подгответе се'+(x.span<P?' (следите под '+P+' мин)':'')}
+    else m='Ранен етап – почивайте, пийте вода и следете';
+  }
+  $('stMsg').textContent=m;
+  // table
+  const tb=$('rows');tb.innerHTML='';
+  for(let i=s.length-1;i>=0;i--){
+    const c=s[i],tr=document.createElement('tr');
+    const td=t=>{const e=document.createElement('td');e.textContent=t;tr.append(e);return e};
+    td(hm(c.start));
+    td(c.nd?'–':c.end?Math.round((c.end-c.start)/1000):'тече…');
+    td(i>0?r1((c.start-s[i-1].start)/60000)+' мин':'–');
+    const cell=document.createElement('td'),btn=document.createElement('button');
+    btn.className='del';btn.textContent='✕';btn.setAttribute('aria-label','Изтрий записа от '+hm(c.start));
+    btn.addEventListener('click',()=>{
+      if(!btn.classList.contains('sure')){btn.classList.add('sure');btn.textContent='Изтрий?';setTimeout(()=>{btn.classList.remove('sure');btn.textContent='✕'},3000);return}
+      list=list.filter(z=>z.id!==c.id);persist(c,true);render();
+    });
+    cell.append(btn);tr.append(cell);tb.append(tr);
+  }
+  $('empty').style.display=s.length?'none':'';
+}
+
+$('copy').addEventListener('click',async()=>{
+  const lines=sorted().filter(c=>c.end).map(c=>hm(c.start)+'\t'+(c.nd?'':Math.round((c.end-c.start)/1000)));
+  if(!lines.length){$('msg').textContent='Няма какво да се копира.';return}
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='Копирано '+lines.length+' реда – поставете в колона „час“ (B3) на Excel файла.'}
+  catch(e){const t=document.createElement('textarea');t.value=lines.join('\n');document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();$('msg').textContent=ok?'Копирано '+lines.length+' реда.':'Копирането не беше разрешено от браузъра.'}
+});
+let clr=0;
+$('clear').addEventListener('click',()=>{
+  if(!clr){clr=1;$('clear').textContent='Сигурни ли сте? Натиснете пак';setTimeout(()=>{clr=0;$('clear').textContent='Изчисти всичко'},3000);return}
+  const old=list;list=[];old.forEach(c=>persist(c,true));lsSet(KEY,list);clr=0;$('clear').textContent='Изчисти всичко';render();
+});
+
+let lock=null;
+async function wake(){try{if(navigator.wakeLock&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&list.length)wake()});
+
+setInterval(render,1000);
+render();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+}
+</script>
+</body>
+</html>
